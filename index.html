@@ -41,23 +41,13 @@
     .carousel.is-ready .art-card[data-position="far-left"] { transform:translateX(-160%) scale(.56); }
     .carousel.is-ready .art-card:not([data-position="center"]) figcaption { visibility:hidden; }
     .carousel.is-ready .art-card:not([data-position="center"]) .art-link { cursor:pointer; }
-    .art-link { display:block; cursor:zoom-in; background:#fff; border:1px solid #e8e8e1; }
+    .art-link { display:block; overflow:clip; cursor:zoom-in; background:#fff; }
     .art-link img { width:100%; aspect-ratio:1; object-fit:contain; }
+    .art-link[data-trim] img { transform:scale(1.02); }
     figcaption { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:73px; padding:14px 1px 8px; }
     figcaption h3 { font-size:15px; font-weight:500; line-height:1.6; }
     figcaption time { display:block; font-size:12px; color:var(--muted); margin-top:3px; }
     .source-link { font-size:12px; color:var(--muted); padding:10px 2px; white-space:nowrap; }
-    .gallery-controls[hidden] { display:none; }
-    .gallery-controls { display:flex; align-items:center; justify-content:center; gap:24px; margin-top:8px; }
-    .gallery-actions { display:flex; align-items:center; gap:8px; }
-    .gallery-button { min-width:42px; min-height:42px; padding:6px 12px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
-    .gallery-button:hover { border-color:var(--ink); }
-    .gallery-arrow { font-size:21px; line-height:1; }
-    .gallery-count { min-width:45px; text-align:center; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
-    .gallery-dots { display:flex; align-items:center; gap:2px; }
-    .gallery-dot { display:grid; place-items:center; width:28px; height:38px; padding:0; border:0; background:transparent; cursor:pointer; }
-    .gallery-dot::after { content:""; width:6px; height:6px; border-radius:50%; background:#d5d7ce; }
-    .gallery-dot[aria-current="true"]::after { width:18px; border-radius:5px; background:var(--ink); }
     .gallery-note { margin-top:12px; color:var(--muted); font-size:12px; text-align:center; }
     .drawing-links { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px 36px; margin-block:24px 38px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
     .drawing-links span { color:var(--muted); margin-right:12px; }
@@ -86,6 +76,7 @@
     .dialog-toolbar { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:10px; font-size:14px; }
     .dialog-close { min-width:56px; min-height:44px; padding:6px 12px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
     .dialog-image { width:auto; max-width:100%; max-height:calc(100dvh - 132px); margin-inline:auto; object-fit:contain; }
+    .dialog-image[data-trim="true"] { clip-path:inset(1%); }
     @media (max-width:850px) {
       .gallery-track { gap:20px; }
       .art-card { flex-basis:calc((100% - 20px)/2); }
@@ -112,8 +103,6 @@
       .carousel.is-ready .art-card { left:11%; width:78%; }
       .carousel.is-ready .art-card[data-position="left"] { transform:translateX(-72%) scale(.56); }
       .carousel.is-ready .art-card[data-position="right"] { transform:translateX(72%) scale(.56); }
-      .gallery-controls { flex-wrap:wrap; justify-content:center; gap:4px 18px; margin-top:10px; }
-      .gallery-dot { width:24px; }
       .gallery-note { text-align:center; }
       .drawing-links { display:grid; gap:8px; margin-block:22px 28px; font-size:13px; }
       .drawing-links a { display:inline-block; padding-block:6px; }
@@ -177,19 +166,11 @@
             <figcaption><div><h3>가야금 연주</h3><time datetime="2026-06">2026.06</time></div><a class="source-link" href="https://www.instagram.com/oh.seungwon/p/Da33ewzE0Ox/" target="_blank" rel="noopener noreferrer" aria-label="가야금 연주 인스타그램 원문">원문</a></figcaption>
           </figure>
           <figure class="art-card">
-            <a class="art-link" href="diary-piano-2024.jpg" data-caption="함께 치는 피아노 · 2024.11" aria-label="함께 치는 피아노 성장일기 크게 보기">
+            <a class="art-link" href="diary-piano-2024.jpg" data-trim data-caption="함께 치는 피아노 · 2024.11" aria-label="함께 치는 피아노 성장일기 크게 보기">
               <img src="diary-piano-2024.jpg" width="1440" height="1440" alt="피아노 앞에 나란히 앉은 두 사람의 뒷모습과 일상 대화를 담은 2024년 11월 성장일기" loading="lazy" decoding="async">
             </a>
             <figcaption><div><h3>함께 치는 피아노</h3><time datetime="2024-11">2024.11</time></div><a class="source-link" href="https://www.instagram.com/oh.seungwon/p/DHaJG6eTFoX/" target="_blank" rel="noopener noreferrer" aria-label="피아노 성장일기 인스타그램 원문">원문</a></figcaption>
           </figure>
-          </div>
-        </div>
-        <div class="gallery-controls" hidden>
-          <div class="gallery-dots" aria-label="그림 선택"></div>
-          <div class="gallery-actions">
-            <button class="gallery-button gallery-arrow gallery-prev" type="button" aria-label="이전 그림" aria-controls="gallery-viewport">←</button>
-            <span class="gallery-count" aria-live="off" aria-atomic="true">1 / 6</span>
-            <button class="gallery-button gallery-arrow gallery-next" type="button" aria-label="다음 그림" aria-controls="gallery-viewport">→</button>
           </div>
         </div>
         <p class="gallery-note">가운데 그림을 누르면 크게 볼 수 있어요.</p>
@@ -238,9 +219,6 @@
     const track = gallery.querySelector('.gallery-track');
     const cards = [...track.children];
     const total = cards.length;
-    const counter = gallery.querySelector('.gallery-count');
-    const previousButton = gallery.querySelector('.gallery-prev');
-    const nextButton = gallery.querySelector('.gallery-next');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0;
     let hovered = false;
@@ -251,16 +229,6 @@
       card.setAttribute('role', 'group');
       card.setAttribute('aria-roledescription', '슬라이드');
       card.setAttribute('aria-label', `${i % total + 1} / ${total}`);
-    });
-    const dots = cards.map((card, i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'gallery-dot';
-      button.setAttribute('aria-label', `${i + 1}번 그림: ${card.querySelector('h3').textContent}`);
-      button.setAttribute('aria-controls', 'gallery-viewport');
-      button.addEventListener('click', () => moveTo(i));
-      gallery.querySelector('.gallery-dots').append(button);
-      return button;
     });
 
     function schedule() {
@@ -283,16 +251,12 @@
         const title = card.querySelector('h3').textContent;
         card.querySelector('.art-link').setAttribute('aria-label', `${title} ${offset === 0 ? '그림 크게 보기' : '그림 선택'}`);
       });
-      counter.textContent = `${index + 1} / ${total}`;
-      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
     }
     function moveTo(next) {
       index = (next + total) % total;
       render();
       schedule();
     }
-    previousButton.addEventListener('click', () => moveTo(index - 1));
-    nextButton.addEventListener('click', () => moveTo(index + 1));
     gallery.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse') return;
       hovered = true;
@@ -305,13 +269,11 @@
     });
     gallery.addEventListener('focusin', event => {
       keyboardFocus = event.target.matches(':focus-visible');
-      counter.setAttribute('aria-live', keyboardFocus ? 'polite' : 'off');
       schedule();
     });
     gallery.addEventListener('focusout', event => {
       if (gallery.contains(event.relatedTarget)) return;
       keyboardFocus = false;
-      counter.setAttribute('aria-live', 'off');
       schedule();
     });
     gallery.addEventListener('keydown', event => {
@@ -320,13 +282,12 @@
       event.preventDefault();
       keyboardFocus = true;
       const direction = event.key === 'ArrowRight' ? 1 : -1;
-      (direction === 1 ? nextButton : previousButton).focus();
       moveTo(index + direction);
+      cards[index].querySelector('.art-link').focus({ preventScroll:true });
     });
     document.addEventListener('visibilitychange', schedule);
     reducedMotion.addEventListener('change', schedule);
     gallery.classList.add('is-ready');
-    gallery.querySelector('.gallery-controls').hidden = false;
     render();
     schedule();
 
@@ -346,6 +307,7 @@
           opener = link;
           dialogImage.src = link.href;
           dialogImage.alt = link.querySelector('img').alt;
+          dialogImage.dataset.trim = String(link.hasAttribute('data-trim'));
           caption.textContent = link.dataset.caption;
           artDialog.showModal();
           document.body.style.overflow = 'hidden';
