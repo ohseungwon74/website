@@ -17,7 +17,8 @@
     button { font:inherit; }
     img { display:block; max-width:100%; height:auto; }
     h1,h2,h3,p,figure { margin:0; }
-    .wrap { width:min(1060px,calc(100% - 80px)); margin-inline:auto; }
+    .wrap { width:min(1120px,calc(100% - 64px)); margin-inline:auto; }
+    .content-sheet { margin-top:28px; padding:0 36px; background:#fff; }
     .skip-link { position:absolute; left:16px; top:-100px; z-index:10; padding:8px 16px; background:var(--paper); }
     .skip-link:focus { top:12px; }
     .site-header { display:flex; align-items:center; justify-content:space-between; gap:24px; padding-block:26px; border-bottom:1px solid var(--ink); }
@@ -26,18 +27,35 @@
     .brand span { font-size:13px; color:var(--muted); }
     nav { display:flex; gap:28px; font-size:14px; }
     nav a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
-    .intro { display:flex; align-items:flex-end; justify-content:space-between; gap:36px; padding-block:48px 36px; }
+    .intro { display:flex; align-items:flex-end; justify-content:space-between; gap:36px; padding-block:36px 28px; }
     h1 { font-family:"Batang","AppleMyungjo",serif; font-size:clamp(30px,3.5vw,42px); font-weight:500; line-height:1.4; letter-spacing:-.045em; }
     .intro p { font-size:15px; line-height:1.9; color:var(--muted); }
-    .drawings { display:grid; grid-template-columns:1.65fr 1fr; gap:60px; align-items:start; }
-    .art-link { display:block; cursor:zoom-in; }
-    .art-link img { width:100%; }
-    figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 16px; margin-top:11px; font-size:13px; color:var(--muted); }
-    figcaption .enlarge { font-size:12px; }
-    .small-drawings { display:grid; gap:35px; padding-top:24px; }
-    .travel-drawing { width:85%; margin-left:auto; }
-    .winter-drawing { width:70%; }
-    .drawing-links { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px 36px; margin-block:34px 66px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
+    .carousel { --per-view:3; }
+    .gallery-viewport { overflow-x:auto; scroll-snap-type:x mandatory; padding:6px; margin:-6px; }
+    .carousel.is-ready .gallery-viewport { overflow:hidden; }
+    .gallery-track { display:flex; gap:24px; }
+    .carousel.is-ready .gallery-track { transition:transform .5s cubic-bezier(.22,.68,.25,1); }
+    .art-card { flex:0 0 calc((100% - 48px)/3); min-width:0; scroll-snap-align:start; }
+    .art-link { display:block; cursor:zoom-in; background:#fff; border:1px solid #e8e8e1; }
+    .art-link img { width:100%; aspect-ratio:1; object-fit:contain; }
+    figcaption { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:73px; padding:14px 1px 8px; }
+    figcaption h3 { font-size:15px; font-weight:500; line-height:1.6; }
+    figcaption time { display:block; font-size:12px; color:var(--muted); margin-top:3px; }
+    .source-link { font-size:12px; color:var(--muted); padding:10px 2px; white-space:nowrap; }
+    .gallery-controls[hidden] { display:none; }
+    .gallery-controls { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:16px; }
+    .gallery-actions { display:flex; align-items:center; gap:8px; }
+    .gallery-button { min-width:42px; min-height:42px; padding:6px 12px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+    .gallery-button:hover { border-color:var(--ink); }
+    .gallery-arrow { font-size:21px; line-height:1; }
+    .gallery-play { font-size:12px; margin-left:6px; }
+    .gallery-count { min-width:45px; text-align:center; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .gallery-dots { display:flex; align-items:center; gap:2px; }
+    .gallery-dot { display:grid; place-items:center; width:28px; height:38px; padding:0; border:0; background:transparent; cursor:pointer; }
+    .gallery-dot::after { content:""; width:6px; height:6px; border-radius:50%; background:#d5d7ce; }
+    .gallery-dot[aria-current="true"]::after { width:18px; border-radius:5px; background:var(--ink); }
+    .gallery-note { margin-top:12px; color:var(--muted); font-size:12px; }
+    .drawing-links { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px 36px; margin-block:24px 38px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
     .drawing-links span { color:var(--muted); margin-right:12px; }
     .section { display:grid; grid-template-columns:150px minmax(0,1fr); gap:30px; border-top:1px solid var(--ink); padding-block:35px 48px; scroll-margin-top:24px; }
     h2 { font-size:22px; font-weight:600; letter-spacing:-.035em; }
@@ -59,13 +77,18 @@
     .research a { display:inline-block; margin-top:12px; font-size:13px; }
     footer { display:flex; justify-content:space-between; gap:20px; padding-block:20px 30px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
     footer a { min-height:32px; }
-    .art-dialog { width:fit-content; max-width:calc(100vw - 32px); max-height:calc(100dvh - 32px); padding:14px; border:0; background:var(--paper); color:var(--ink); }
+    .art-dialog { width:fit-content; max-width:calc(100vw - 32px); max-height:calc(100dvh - 32px); padding:14px; border:0; background:#fff; color:var(--ink); }
     .art-dialog::backdrop { background:rgb(25 29 25 / .8); }
     .dialog-toolbar { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:10px; font-size:14px; }
     .dialog-close { min-width:56px; min-height:44px; padding:6px 12px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
     .dialog-image { width:auto; max-width:100%; max-height:calc(100dvh - 132px); margin-inline:auto; object-fit:contain; }
     @media (max-width:850px) {
-      .drawings { gap:34px; }
+      .carousel { --per-view:2; }
+      .gallery-track { gap:20px; }
+      .art-card { flex-basis:calc((100% - 20px)/2); }
+      .content-sheet { padding-inline:28px; }
+      .intro { display:block; }
+      .intro p { margin-top:14px; }
       .section { grid-template-columns:120px minmax(0,1fr); gap:24px; }
       .book-list { grid-template-columns:1fr; gap:30px; }
       .book { grid-template-columns:90px minmax(0,1fr); }
@@ -74,7 +97,8 @@
       .research { padding:20px 0 0; border-left:0; border-top:1px solid var(--line); }
     }
     @media (max-width:600px) {
-      .wrap { width:calc(100% - 36px); }
+      .wrap { width:calc(100% - 28px); }
+      .content-sheet { margin-top:16px; padding-inline:20px; }
       .site-header { flex-wrap:wrap; gap:10px; padding-block:17px 10px; }
       .brand { gap:10px; }
       .brand strong { font-size:23px; }
@@ -82,13 +106,12 @@
       nav { width:100%; gap:26px; font-size:13px; }
       .intro { display:block; padding-block:28px 24px; }
       .intro p { margin-top:14px; font-size:14px; }
-      .drawings { grid-template-columns:1fr; gap:30px; }
-      .small-drawings { grid-template-columns:1fr 1fr; align-items:start; gap:20px; padding-top:0; }
-      .travel-drawing,.winter-drawing { width:100%; margin:0; }
-      .winter-drawing { padding-top:36px; }
-      figcaption { font-size:12px; }
-      .small-drawings .enlarge { display:none; }
-      .drawing-links { display:grid; gap:10px; margin-block:30px 42px; font-size:13px; }
+      .carousel { --per-view:1; }
+      .art-card { flex-basis:100%; }
+      .gallery-controls { flex-wrap:wrap; justify-content:center; gap:4px 18px; margin-top:10px; }
+      .gallery-dot { width:24px; }
+      .gallery-note { text-align:center; }
+      .drawing-links { display:grid; gap:8px; margin-block:22px 28px; font-size:13px; }
       .drawing-links a { display:inline-block; padding-block:6px; }
       .section { grid-template-columns:1fr; gap:24px; padding-block:27px 36px; }
       .section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:20px; }
@@ -99,6 +122,9 @@
       .about-content { gap:24px; }
       footer { padding-bottom:22px; }
     }
+    @media (prefers-reduced-motion:reduce) {
+      .carousel.is-ready .gallery-track { transition:none; }
+    }
   </style>
 </head>
 <body>
@@ -107,33 +133,63 @@
     <a class="brand" href="#top" aria-label="간장 · 오승원 홈"><strong>간장</strong><span>오승원의 개인 홈페이지</span></a>
     <nav aria-label="주 메뉴"><a href="#drawing">그림일기</a><a href="book.html">책</a><a href="#about">소개</a><a href="#research">연구실</a></nav>
   </header>
-  <main class="wrap" id="main">
+  <main class="wrap content-sheet" id="main">
     <section id="drawing" aria-labelledby="drawing-title">
       <div class="intro">
         <h1 id="drawing-title">간장의 그림일기</h1>
         <p>가족 이야기와 여행에서 본 것들을 그립니다.<br>그림을 그릴 때는 ‘간장’이라는 이름을 씁니다.</p>
       </div>
-      <div class="drawings">
-        <figure>
-          <a class="art-link" href="diary-summer-2026.jpg" data-caption="인생 첫 방학 · 2026.07" aria-label="인생 첫 방학 성장일기 크게 보기">
-            <img src="diary-summer-2026.jpg" width="1440" height="1440" alt="물속에서 뜰채를 든 아이와 여름방학의 일상을 손글씨로 기록한 2026년 7월 성장일기" fetchpriority="high">
-          </a>
-          <figcaption><span>인생 첫 방학 · 2026.07</span><span class="enlarge">그림을 누르면 크게 볼 수 있어요.</span></figcaption>
-        </figure>
-        <div class="small-drawings">
-          <figure class="travel-drawing">
+      <div class="carousel" role="region" aria-roledescription="캐러셀" aria-label="간장의 그림일기 모음">
+        <div class="gallery-viewport" id="gallery-viewport">
+          <div class="gallery-track">
+          <figure class="art-card">
+            <a class="art-link" href="diary-summer-2026.jpg" data-caption="인생 첫 방학 · 2026.07" aria-label="인생 첫 방학 성장일기 크게 보기">
+              <img src="diary-summer-2026.jpg" width="1440" height="1440" alt="물속에서 뜰채를 든 아이와 여름방학의 일상을 손글씨로 기록한 2026년 7월 성장일기" fetchpriority="high">
+            </a>
+            <figcaption><div><h3>인생 첫 방학</h3><time datetime="2026-07">2026.07</time></div><a class="source-link" href="https://www.instagram.com/oh.seungwon/p/Dbm77pHGea_/" target="_blank" rel="noopener noreferrer" aria-label="인생 첫 방학 인스타그램 원문">원문</a></figcaption>
+          </figure>
+          <figure class="art-card">
             <a class="art-link" href="diary-gyeongju-2021.jpg" data-caption="경주 여행 · 2021.12" aria-label="경주 여행 그림 크게 보기">
               <img src="diary-gyeongju-2021.jpg" width="1440" height="1440" alt="경주 여행 중 돌하르방이 놓인 나무 문 앞에 함께 선 엄마와 딸의 뒷모습" decoding="async">
             </a>
-            <figcaption>경주 여행 · 2021.12</figcaption>
+            <figcaption><div><h3>경주 여행</h3><time datetime="2021-12">2021.12</time></div><a class="source-link" href="https://www.instagram.com/oh.seungwon/p/CXNTU7-vSZd/" target="_blank" rel="noopener noreferrer" aria-label="경주 여행 인스타그램 원문">원문</a></figcaption>
           </figure>
-          <figure class="winter-drawing">
+          <figure class="art-card">
             <a class="art-link" href="diary-snow-2023.webp" data-caption="강릉에서 만든 눈토끼 · 2023.01" aria-label="강릉에서 만든 눈토끼 그림 크게 보기">
               <img src="diary-snow-2023.webp" width="1440" height="1440" alt="눈 내리는 날, 노란 장화를 신은 아이와 어른이 커다란 눈토끼를 만드는 그림" loading="lazy" decoding="async">
             </a>
-            <figcaption>강릉에서 만든 눈토끼 · 2023.01</figcaption>
+            <figcaption><div><h3>강릉에서 만든 눈토끼</h3><time datetime="2023-01">2023.01</time></div><a class="source-link" href="https://www.instagram.com/oh.seungwon/p/CndSNQNvIgn/" target="_blank" rel="noopener noreferrer" aria-label="눈토끼 그림 인스타그램 원문">원문</a></figcaption>
           </figure>
+          <figure class="art-card">
+            <a class="art-link" href="diary-bicycle-2025.jpg" data-caption="두 발 자전거 정복 · 2025.05" aria-label="두 발 자전거 정복 성장일기 크게 보기">
+              <img src="diary-bicycle-2025.jpg" width="1440" height="1440" alt="분홍색 헬멧을 쓰고 두 발 자전거를 타는 아이와 그달의 일상을 기록한 성장일기" loading="lazy" decoding="async">
+            </a>
+            <figcaption><div><h3>두 발 자전거 정복</h3><time datetime="2025-05">2025.05</time></div><a class="source-link" href="https://www.instagram.com/oh.seungwon/p/DNLQvkRToXf/" target="_blank" rel="noopener noreferrer" aria-label="두 발 자전거 정복 인스타그램 원문">원문</a></figcaption>
+          </figure>
+          <figure class="art-card">
+            <a class="art-link" href="diary-gayageum-2026.jpg" data-caption="가야금 연주 · 2026.06" aria-label="가야금 연주 성장일기 크게 보기">
+              <img src="diary-gayageum-2026.jpg" width="1440" height="1440" alt="한복을 입고 가야금을 연주하는 아이를 그린 2026년 6월 성장일기" loading="lazy" decoding="async">
+            </a>
+            <figcaption><div><h3>가야금 연주</h3><time datetime="2026-06">2026.06</time></div><a class="source-link" href="https://www.instagram.com/oh.seungwon/p/Da33ewzE0Ox/" target="_blank" rel="noopener noreferrer" aria-label="가야금 연주 인스타그램 원문">원문</a></figcaption>
+          </figure>
+          <figure class="art-card">
+            <a class="art-link" href="diary-piano-2024.jpg" data-caption="함께 치는 피아노 · 2024.11" aria-label="함께 치는 피아노 성장일기 크게 보기">
+              <img src="diary-piano-2024.jpg" width="1440" height="1440" alt="피아노 앞에 나란히 앉은 두 사람의 뒷모습과 일상 대화를 담은 2024년 11월 성장일기" loading="lazy" decoding="async">
+            </a>
+            <figcaption><div><h3>함께 치는 피아노</h3><time datetime="2024-11">2024.11</time></div><a class="source-link" href="https://www.instagram.com/oh.seungwon/p/DHaJG6eTFoX/" target="_blank" rel="noopener noreferrer" aria-label="피아노 성장일기 인스타그램 원문">원문</a></figcaption>
+          </figure>
+          </div>
         </div>
+        <div class="gallery-controls" hidden>
+          <div class="gallery-dots" aria-label="그림 선택"></div>
+          <div class="gallery-actions">
+            <button class="gallery-button gallery-arrow gallery-prev" type="button" aria-label="이전 그림" aria-controls="gallery-viewport">←</button>
+            <span class="gallery-count" aria-live="off" aria-atomic="true">1 / 6</span>
+            <button class="gallery-button gallery-arrow gallery-next" type="button" aria-label="다음 그림" aria-controls="gallery-viewport">→</button>
+            <button class="gallery-button gallery-play" type="button" aria-label="자동 넘김 일시정지">일시정지</button>
+          </div>
+        </div>
+        <p class="gallery-note">그림을 누르면 크게 볼 수 있어요.</p>
       </div>
       <div class="drawing-links">
         <p><span>일상과 여행</span><a href="https://www.instagram.com/oh.seungwon" target="_blank" rel="noopener noreferrer">@oh.seungwon</a></p>
@@ -175,6 +231,138 @@
     <img class="dialog-image" alt="">
   </dialog>
   <script>
+    const gallery = document.querySelector('.carousel');
+    const track = gallery.querySelector('.gallery-track');
+    const originals = [...track.children];
+    const total = originals.length;
+    const viewport = gallery.querySelector('.gallery-viewport');
+    const counter = gallery.querySelector('.gallery-count');
+    const playButton = gallery.querySelector('.gallery-play');
+    const previousButton = gallery.querySelector('.gallery-prev');
+    const nextButton = gallery.querySelector('.gallery-next');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let paused = reducedMotion.matches;
+    let hovered = false;
+    let moving = false;
+    let timer;
+    let transitionTimer;
+
+    // Extra cards let the last drawing slide naturally back to the first.
+    originals.slice(0, 3).forEach(card => track.append(card.cloneNode(true)));
+    const cards = [...track.children];
+    cards.forEach((card, i) => {
+      card.setAttribute('role', 'group');
+      card.setAttribute('aria-roledescription', '슬라이드');
+      card.setAttribute('aria-label', `${i % total + 1} / ${total}`);
+    });
+    const dots = originals.map((card, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'gallery-dot';
+      button.setAttribute('aria-label', `${i + 1}번 그림: ${card.querySelector('h3').textContent}`);
+      button.setAttribute('aria-controls', 'gallery-viewport');
+      button.addEventListener('click', () => { pauseGallery(); moveTo(i); });
+      gallery.querySelector('.gallery-dots').append(button);
+      return button;
+    });
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && !hovered && !document.hidden && !moving) {
+        timer = setTimeout(() => moveTo(index + 1), 6500);
+      }
+    }
+    function updatePlayback() {
+      playButton.textContent = paused ? '자동 재생' : '일시정지';
+      playButton.setAttribute('aria-label', paused ? '자동 넘김 재생' : '자동 넘김 일시정지');
+      counter.setAttribute('aria-live', paused ? 'polite' : 'off');
+      schedule();
+    }
+    function pauseGallery() {
+      paused = true;
+      updatePlayback();
+    }
+    function render(animate) {
+      const perView = Number(getComputedStyle(gallery).getPropertyValue('--per-view'));
+      const step = cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+      track.style.transition = animate && !reducedMotion.matches ? '' : 'none';
+      track.style.transform = `translateX(${-index * step}px)`;
+      cards.forEach((card, i) => {
+        const visible = i >= index && i < index + perView;
+        card.inert = !visible;
+        card.setAttribute('aria-hidden', String(!visible));
+      });
+      const current = index % total;
+      counter.textContent = `${current + 1} / ${total}`;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+    }
+    function finishMove() {
+      clearTimeout(transitionTimer);
+      moving = false;
+      if (index >= total) { index %= total; render(false); }
+      schedule();
+    }
+    function moveTo(next) {
+      if (moving) return;
+      clearTimeout(timer);
+      if (next < 0) {
+        index = total;
+        render(false);
+        track.getBoundingClientRect();
+        next = total - 1;
+      }
+      moving = true;
+      index = next;
+      render(true);
+      if (reducedMotion.matches) finishMove();
+      else transitionTimer = setTimeout(finishMove, 550);
+    }
+    track.addEventListener('transitionend', event => {
+      if (event.target === track && event.propertyName === 'transform') finishMove();
+    });
+    previousButton.addEventListener('click', () => { pauseGallery(); moveTo(index - 1); });
+    nextButton.addEventListener('click', () => { pauseGallery(); moveTo(index + 1); });
+    playButton.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+    gallery.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = true;
+      schedule();
+    });
+    gallery.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = false;
+      schedule();
+    });
+    gallery.addEventListener('focusin', event => {
+      if (event.target !== playButton) pauseGallery();
+    });
+    gallery.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      pauseGallery();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      (direction === 1 ? nextButton : previousButton).focus();
+      moveTo(index + direction);
+    });
+    document.addEventListener('visibilitychange', schedule);
+    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) pauseGallery(); });
+    let lastWidth;
+    new ResizeObserver(() => {
+      if (lastWidth === viewport.clientWidth) return;
+      lastWidth = viewport.clientWidth;
+      clearTimeout(transitionTimer);
+      moving = false;
+      index %= total;
+      render(false);
+      schedule();
+    }).observe(viewport);
+    gallery.classList.add('is-ready');
+    gallery.querySelector('.gallery-controls').hidden = false;
+    render(false);
+    updatePlayback();
+
     const artDialog = document.querySelector('.art-dialog');
     if (typeof artDialog.showModal === 'function') {
       const dialogImage = artDialog.querySelector('.dialog-image');
@@ -184,6 +372,7 @@
         link.addEventListener('click', event => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
+          pauseGallery();
           opener = link;
           dialogImage.src = link.href;
           dialogImage.alt = link.querySelector('img').alt;
